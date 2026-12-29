@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能分流网络 · VPN 无关的按需分流引擎</title>
+  <meta name="description" content="智能分流网络：本地/国内/未知流量直连；命中海外规则才按需租用 VPN；支持 command/http/module Provider、CLI、DSH 插件、本地代理与 PAC。">
+  <meta name="theme-color" content="#06111e">
+  <meta property="og:title" content="智能分流网络 · VPN 无关的按需分流引擎">
+  <meta property="og:description" content="本地直连，海外按需；适配任何可配置 VPN 与软件。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top"><img src="assets/logo.png" alt=""><span>智能分流网络<small>SMART NETWORK</small></span></a>
+      <nav class="nav" aria-label="导航">
+        <a href="#features">能力</a><a href="#how">原理</a><a href="#start">快速开始</a><a href="#ecosystem">生态</a><a href="#support">自愿支持</a>
+        <a class="gh" href="https://github.com/mrchen881006-fourth/smart-network" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <img class="banner" src="assets/banner.png" alt="智能分流网络：VPN 无关、按需分流、本地直连">
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://github.com/mrchen881006-fourth/smart-network/releases/latest" target="_blank" rel="noopener">下载最新版</a>
+          <a class="btn btn-ghost" href="https://github.com/mrchen881006-fourth/smart-network" target="_blank" rel="noopener">查看开源代码 ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/mrchen881006-fourth/smart-network/blob/main/README.md" target="_blank" rel="noopener">阅读使用文档</a>
+        </div>
+        <p class="hero-note">v1.0.0 · GPL-3.0-only · Node.js 20+ · 不绑定 VPN 品牌 · 不修改系统网络设置</p>
+      </div>
+    </section>
+    <section class="stats">
+      <div class="container stats-grid">
+        <div class="stat"><b>3 类 Provider</b><span>command / http / module</span></div>
+        <div class="stat"><b>默认直连</b><span>本地、国内、未知都不启动 VPN</span></div>
+        <div class="stat"><b>只断自有连接</b><span>外部 VPN 已连接时不接管、不断开</span></div>
+        <div class="stat"><b>0 系统设置修改</b><span>不改代理/DNS/路由/网卡/区域/协议</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">PROVIDER-AGNOSTIC ROUTING</p>
+          <h2>不绑 VPN，<br>也不绑<em>某一款软件</em>。</h2>
+          <p>把“能不能连 VPN”和“什么时候连 VPN”拆开：任何可用 CLI、HTTP API 或自定义模块控制的 VPN 都能接入；任何能运行命令、调用工具或使用代理的软件都能用上。</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon">CMD</div><h3>Command Provider</h3><p>为任意 CLI VPN 写一份 JSON：状态命令、连接/断开命令、状态关键字；直接 execFile，不经 shell。</p></article>
+          <article class="card"><div class="icon">HTTP</div><h3>HTTP Provider</h3><p>对接本地/远程 VPN 控制 API：endpoint、method、headers（引用环境变量）、状态 JSON 路径。</p></article>
+          <article class="card"><div class="icon">MOD</div><h3>Module Provider</h3><p>特殊协议？导出 createProvider 的 JS 模块，实现状态/连接/断开/取 IP 即可接入。</p></article>
+          <article class="card"><div class="icon">CLI</div><h3>独立 CLI</h3><p>status / needs / plan / fetch / proxy / pac / provider set；人类可读与 --json 输出，脚本可调用。</p></article>
+          <article class="card"><div class="icon">DSH</div><h3>DeepSeek Harness 插件</h3><p>输入框下方智能网络表单 + smart_network 工具；只读 fetch 命中海外规则才租用 VPN，完成即断。</p></article>
+          <article class="card"><div class="icon">PROXY</div><h3>本地代理 + PAC</h3><p>127.0.0.1 HTTP 代理与 HTTPS CONNECT 隧道，按 hostname 查表；生成 PAC 让浏览器或任何支持 PAC/代理的软件使用。</p></article>
+          <article class="card wide">
+            <div class="two-col">
+              <div>
+                <div class="eyebrow">SMART LEASE · NOT ALWAYS-ON</div>
+                <h3>只在需要时借用 VPN，用完就还。</h3>
+                <p>查表先决定路由：本地/内网/国内/未知域名默认直连；只有命中海外规则且 VPN 空闲时，才临时连接当前 Provider。请求完成、失败、取消，或代理会话全部结束时自动断开，并确认状态。</p>
+                <ul class="checklist">
+                  <li>外部已连接 VPN 时沿用，不接管、不断开</li>
+                  <li>多个代理连接共享租约，引用归零后释放</li>
+                  <li>独立看门狗兜底，宿主崩溃也不长期挂 VPN</li>
+                  <li>fetch 仅公网 HTTP(S)、默认端口、只读 GET、文本响应、大小上限</li>
+                  <li>本地/私有地址解析结果与跨路由重定向默认拒绝</li>
+                </ul>
+              </div>
+              <div class="terminal">
+                <div class="terminal-head"><i></i><i></i><i></i><b>PowerShell · 接入任意 CLI VPN</b></div>
+                <pre><code><span style="color:#5d9199">$</span> smart-network provider set --file .\myvpn.provider.json
+<span style="color:#5d9199">$</span> smart-network provider test
+<span style="color:#5d9199">$</span> smart-network plan https://api.github.com/zen
+<span style="color:#5d9199">$</span> smart-network status
+<span style="color:#5d9199">$</span> smart-network fetch https://api.github.com/zen --json
+<span style="color:#5d9199">$</span> smart-network proxy --port 8787
+<span style="color:#5d9199">$</span> smart-network pac --proxy 127.0.0.1:8787 -o smart.pac</code></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="notice warn">
+          <div><b>边界与诚实说明</b><p>本产品不提供 VPN 账号、节点、订阅，也不实现 VPN 协议本身；它负责“路由决策 + 租用/释放当前 VPN”。多数消费级 VPN 是系统级隧道，租用期间整机出口会短暂经过 VPN；代理/PAC 能减少不必要触发，但不等价于容器级隔离。不支持代理的软件需要其自身能力或 DSH/CLI 集成。请遵守所在地法律与软件条款。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2>先查表，再决定<em>要不要连</em>。</h2>
+          <p>同一套策略与租约引擎，供 CLI、DSH 插件、本地代理/PAC 复用。</p>
+        </div>
+        <div class="flow">
+          <div class="flow-box"><h3>调用方</h3><ul><li>DSH 智能网络表单 / 工具</li><li>CLI、脚本、自动化</li><li>浏览器/软件 → 本地代理或 PAC</li></ul></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box"><h3>路由决策</h3><ul><li>本地/内网/私有地址 → 直连</li><li>国内规则 → 直连</li><li>未知/未命中 → 默认直连</li><li>明确命中海外规则 → 需 VPN</li></ul></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box dark"><h3>租约与 Provider</h3><ul><li>空闲 → 记录租约、启动看门狗、连接</li><li>外部已连接 → 沿用，不接管</li><li>请求/会话结束 → 只断自有连接</li><li>失败/取消 → 同样释放并报告</li></ul></div>
+        </div>
+        <div class="cards" style="margin-top:22px">
+          <article class="card"><div class="icon">01</div><h3>Provider 配置</h3><p><code>smart-network provider set --file myvpn.provider.json</code> 写入用户配置；也支持 <code>--provider</code> 或环境变量。</p></article>
+          <article class="card"><div class="icon">02</div><h3>策略表</h3><p><code>policy.json</code> 定义 needs 与域名/关键词；可以按团队/地区维护自己的表，不影响源码。</p></article>
+          <article class="card"><div class="icon">03</div><h3>多种入口</h3><p>DSH 插件、CLI 的 fetch/plan、本地代理/PAC 共享同一套引擎与安全边界。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">QUICK START</p>
+          <h2>三步接入你的 VPN。</h2>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="no">01</span><h3>下载并安装</h3><p>从 Releases 下载 <code>smart-network-1.0.0.tgz</code>（或 zip），用 <code>npm install -g .\smart-network-1.0.0.tgz</code> 安装；需要 Node.js 20+。</p></article>
+          <article class="step"><span class="no">02</span><h3>配置 Provider</h3><p>复制仓库 examples/providers 下的 command/http 模板，填入你的 VPN 命令或 API；执行 <code>smart-network provider set --file ...</code> 并 test。</p></article>
+          <article class="step"><span class="no">03</span><h3>开始使用</h3><p><code>plan</code> 查表；<code>fetch</code> 取单页/接口；<code>proxy</code> + <code>pac</code> 让支持代理的软件走智能分流；DSH 插件读取同一配置。</p></article>
+        </div>
+        <div class="notice info">
+          <div><b>通用示例（不含任何真实 VPN 品牌）</b><p>command 示例：<code>{"name":"myvpn","type":"command","commands":{"status":["myvpn","status"],"connect":["myvpn","connect"],"disconnect":["myvpn","disconnect"]},"states":{"connected":["Connected"],"disconnected":["Disconnected"]}}</code>。完整 schema、状态解析、HTTP Provider 与 module 扩展见仓库 README 与 docs。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ECOSYSTEM</p>
+          <h2>三个独立产品，<em>各司其职</em>。</h2>
+        </div>
+        <div class="eco">
+          <a href="https://github.com/mrchen881006-fourth/hanhua-everything"><span class="tag">配套通用产品</span><h3>汉化一切</h3><p>通用软件本地化引擎：Qt / JSON / Gettext、翻译记忆、QA、GUI + CLI、适配器 SDK。</p><span class="go">了解汉化引擎 →</span></a>
+          <a href="https://github.com/mrchen881006-fourth/smart-network"><span class="tag">你在这里</span><h3>智能分流网络</h3><p>VPN 无关的按需分流引擎：Provider 抽象、CLI、代理/PAC、DSH 插件。</p><span class="go">当前产品 →</span></a>
+          <a href="https://github.com/mrchen881006-fourth/expressvpn-zh-assistant"><span class="tag">落地实例</span><h3>ExpressVPN 中文助手</h3><p>使用汉化一切 + 本产品完成的 ExpressVPN 14.4 实例：安装器、Split Tunnel 与 Provider 配置。</p><span class="go">查看实例 →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="container">
+        <div class="support">
+          <div>
+            <p class="eyebrow">VOLUNTARY SUPPORT</p>
+            <h2>免费开源，<em>自愿支持</em>。</h2>
+            <p>所有功能免费，不设付费墙、激活码或捐赠解锁。如果它让你的分流更省心，欢迎自愿支持后续维护；不付费也可以完整使用。</p>
+            <div class="facts"><div><span>网络</span><b>TRON（波场）主网</b></div><div><span>标准 / 资产</span><b>TRC-20 · USDT</b></div><div><span>建议金额</span><b>10 USDT（自愿）</b></div></div>
+            <div class="addr"><code>TVi9di5dPZQySo37uLqEpRuABu13Cia2Ww</code><button class="copy" type="button" data-copy>复制地址</button></div>
+            <p class="warn-text">仅使用 TRON（TRC-20）网络的 USDT；不要使用 ERC-20、BEP-20 或其他资产。链上交易不可撤销，建议先小额测试；转错网络/地址通常无法追回。支持不支持退款，不构成购买、投资或优先服务。</p>
+          </div>
+          <img src="assets/support-card.png" alt="自愿支持二维码与 TRON 地址">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container narrow">
+        <div class="section-head"><p class="eyebrow">FAQ</p><h2>常见问题</h2></div>
+        <details open><summary>它自带 VPN 吗？支持哪些 VPN？</summary><p>不带 VPN 账号/节点/协议实现。它通过 Provider 控制你已有的 VPN：任何提供 CLI 的可用 command，任何提供 HTTP API 的可用 http，特殊的可写 module。ExpressVPN 的配置在独立实例仓库中提供，核心产品不硬编码任何品牌。</p></details>
+        <details><summary>能用于所有软件吗？</summary><p>能运行命令/脚本的软件可用 CLI；能调用 HTTP 的可用 fetch 或本地 API；支持 HTTP 代理/PAC 的软件（浏览器等）可用 proxy + pac；DSH 用户可装插件。不能配置代理或调用命令的闭源程序，需要它自身提供的能力，或使用其 Split Tunnel（属于具体 VPN 实例功能）。</p></details>
+        <details><summary>会一直开着 VPN 吗？</summary><p>不会。默认直连，只在命中海外规则且 VPN 空闲时临时连接/租用，结束或失败后释放；外部已连接的 VPN 不接管、不断开。系统级 VPN 在租用期间仍会影响整机出口，这是 VPN 本身特性。</p></details>
+        <details><summary>代理是否安全？</summary><p>默认只监听 127.0.0.1，拒绝非本机客户端；是基于 hostname 的显式代理，不修改系统代理，不抓取/不存储正文。不要将代理端口暴露到公网。fetch 仍保持只读 GET 与大小/重定向限制。</p></details>
+        <details><summary>ExpressVPN 在这个产品里是什么角色？</summary><p>只是独立实例产品「ExpressVPN 中文助手」提供的一个 Provider 配置；智能分流网络的源码和默认配置不含 ExpressVPN 逻辑。</p></details>
+        <details><summary>不付费会影响使用吗？</summary><p>不会。支持纯属自愿，所有功能免费开源；10 USDT 只是建议金额。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-top">
+      <div><strong>智能分流网络 · Smart Network</strong>本地直连，海外按需；不绑 VPN，不绑软件。</div>
+      <div><a href="https://github.com/mrchen881006-fourth/smart-network" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/mrchen881006-fourth/smart-network/blob/main/SUPPORT.md" target="_blank" rel="noopener">自愿支持</a> · <a href="https://github.com/mrchen881006-fourth/smart-network/blob/main/NOTICE.md" target="_blank" rel="noopener">归属与许可</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 智能分流网络 contributors · GPL-3.0-only</span><span>不提供 VPN 服务或访问控制绕过；请遵守所在地法律与第三方服务条款。</span></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
