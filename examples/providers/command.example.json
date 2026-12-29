@@ -1,0 +1,22 @@
+{
+  "schema": "smart-network.provider/1",
+  "type": "command",
+  "name": "myvpn",
+  "command": "myvpnctl",
+  "commands": {
+    "status": ["status"],
+    "connect": ["connect"],
+    "disconnect": ["disconnect"],
+    "ip": ["ip"]
+  },
+  "states": {
+    "connected": ["Connected", "/^connected$/i"],
+    "disconnected": ["Disconnected"],
+    "connecting": ["Connecting"],
+    "disconnecting": ["Disconnecting"]
+  },
+  "timeoutMs": 10000,
+  "connectTimeoutMs": 45000,
+  "disconnectTimeoutMs": 15000,
+  "pollMs": 500
+}

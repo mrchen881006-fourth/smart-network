@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node 22 · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Show tool versions
+        run: |
+          node --version
+          npm --version
+
+      # 零第三方运行时依赖：无需 npm install；不发布、不执行任何发布或凭据相关操作。
+      - name: Run tests
+        run: node --test --test-timeout=30000
+
+      - name: Verify package contents (dry run, no publish)
+        run: npm pack --dry-run
+
+      - name: CLI smoke test
+        run: |
+          node bin/smart-network.mjs --version
+          node bin/smart-network.mjs plan https://api.github.com/zen --json
+          node bin/smart-network.mjs needs --json

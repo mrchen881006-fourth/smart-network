@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Smart network",
+    "description": "Adds a lookup-table smart network form and the smart_network tool. VPN-agnostic: matched international requests temporarily borrow the VPN provider you configure (command, HTTP API, or module). Local, LAN, domestic, and unmatched traffic stays direct. Only the connection this tool opened is disconnected afterwards; an externally connected VPN is left untouched. Network settings are never edited.",
+    "detail": "docs/DETAIL.md"
+  }
+}

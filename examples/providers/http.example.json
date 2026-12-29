@@ -1,0 +1,39 @@
+{
+  "schema": "smart-network.provider/1",
+  "type": "http",
+  "name": "myvpn-api",
+  "endpoints": {
+    "status": {
+      "url": "http://127.0.0.1:9999/status",
+      "method": "GET",
+      "headers": { "Authorization": "Bearer ${MYVPN_TOKEN}" },
+      "jsonPath": "state"
+    },
+    "connect": {
+      "url": "http://127.0.0.1:9999/connect",
+      "method": "POST",
+      "headers": { "Authorization": "Bearer ${MYVPN_TOKEN}" }
+    },
+    "disconnect": {
+      "url": "http://127.0.0.1:9999/disconnect",
+      "method": "POST",
+      "headers": { "Authorization": "Bearer ${MYVPN_TOKEN}" }
+    },
+    "ip": {
+      "url": "http://127.0.0.1:9999/ip",
+      "method": "GET",
+      "headers": { "Authorization": "Bearer ${MYVPN_TOKEN}" },
+      "jsonPath": "ip"
+    }
+  },
+  "states": {
+    "connected": ["connected"],
+    "disconnected": ["disconnected"],
+    "connecting": ["connecting"],
+    "disconnecting": ["disconnecting"]
+  },
+  "timeoutMs": 10000,
+  "connectTimeoutMs": 45000,
+  "disconnectTimeoutMs": 15000,
+  "pollMs": 500
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "smart-network.provider/1",
+  "type": "module",
+  "name": "myvpn-demo",
+  "modulePath": "./module.example.mjs",
+  "options": {
+    "stateFile": "~/.smart-network/demo-state.json",
+    "ip": "198.51.100.10",
+    "latencyMs": 20
+  }
+}

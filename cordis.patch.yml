@@ -1,0 +1,4 @@
+- insert:
+    - id: smart-network
+      name: smart-network
+      config: {}

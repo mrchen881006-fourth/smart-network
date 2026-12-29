@@ -1,0 +1,34 @@
+# 第三方归属与许可说明（NOTICE）
+
+「智能分流网络 · smart-network」（以下简称“本项目”）以 **GPL-3.0** 发布，详见 [LICENSE](LICENSE) 与 [README.md](README.md)。本文件说明与本项目相关的第三方名称、许可与归属，不改变任何第三方许可证的条款；如本文件与相关许可证原文有出入，以许可证原文为准。
+
+## 1. 本仓库与分发包不包含第三方代码或数据
+
+- 本仓库与 npm 分发包**不包含任何第三方 npm 运行时依赖**；运行只需要 Node.js 内置模块（`node:http`、`node:https`、`node:net`、`node:dns`、`node:child_process`、`node:fs`、`node:crypto` 等）。
+- 不包含任何 VPN 客户端、VPN 服务、VPN 配置、账号、订阅、节点或代理服务。
+- 不包含 DeepSeek Harness（DSH）的源代码；`index.js`、`api.js`、`client.js` 只使用 DSH 插件宿主提供的公开注册接口（`ctx.tools.register`、`ctx.webServer.register`、`ctx.slots`、`ctx.locale` 等）并按其运行环境约定工作。DSH 及其名称、商标归其权利人所有；本项目与 DSH 项目方没有隶属、赞助或背书关系（除非另有书面说明）。
+- `examples/providers/module.example.mjs` 是项目原创的状态文件演示代码，不包含任何真实 VPN 的代码或凭据；`198.51.100.10` 与 `203.0.113.x` 等地址为文档/示例保留地址（RFC 5737），不指向真实服务。
+- 策略表 `policy.json` 中的域名、产品/服务名称仅用于描述路由分类与用户可读标签；相关名称与商标归各自权利人所有，本项目与其没有隶属、赞助或背书关系。
+
+## 2. 可选的外部软件与生态实例
+
+本工具需要用户自行提供 VPN provider（任意 CLI、HTTP API 或自定义模块）。下列软件/项目**不是**本项目的组成部分，也不随本项目分发：
+
+- 你选择使用的 VPN 客户端、服务或 API；
+- Node.js（本项目要求 Node.js 20+；Node.js 采用其自身的 MIT 风格许可，版权归 OpenJS Foundation 及贡献者所有）；
+- 支持 HTTP 代理或 PAC 的浏览器、系统组件与应用程序；
+- DeepSeek Harness（可选插件宿主）。
+
+[README.md](README.md) 的“生态实例”一节链接了一个**独立维护、可选**的外部项目，用于展示如何把某个具体 VPN 作为外部 provider 接入。该项目有自己的仓库、许可证、维护者与安全策略；本项目不包含它的代码、provider、凭据或默认路径，也不对其行为、可用性或合规性作任何保证。是否使用、如何配置由你自行判断并遵守其许可证与条款。
+
+## 3. 本项目的原创性与参考范围
+
+- 本项目的查表策略、provider 适配器、租约管理器、看门狗、本地代理与 PAC 生成均为本项目自行实现；没有复制第三方源代码。
+- 与具体 VPN 的互操作（命令名、状态输出、HTTP API 形状、模块工厂）由用户提供的 provider 配置或模块描述；本项目不内置任何具体 VPN 的适配器或默认值。
+- “VPN”是通用技术缩写；任何具体 VPN 产品/服务的名称与商标归其各自权利人所有。
+
+## 4. 许可证文本与联系
+
+- 本项目许可证：GNU General Public License v3.0，见 [LICENSE](LICENSE)；GPL-3.0 许可证全文亦可从 <https://www.gnu.org/licenses/gpl-3.0.txt> 获取。本文件不替代许可证全文，也不大段粘贴许可证文本。
+- 如你认为本文件中的归属、署名或许可说明有遗漏或错误，请通过仓库所在平台的 issue 或私密渠道联系维护者补充更正（安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要公开披露）。
+- 本文件仅为归属与许可说明，不构成法律意见；涉及具体分发场景时，请咨询专业人士。

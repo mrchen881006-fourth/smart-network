@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+dist/
+release/
+*.tgz
+*.zip
+
+# 运行时状态（租约、看门狗配置/日志、演示 provider 状态）
+runtime/
+.smart-network/
+*.watchdog.log
+
+# 本地 provider 配置与秘密（不要提交）
+provider.json
+provider.local.json
+.env
+.env.*
+
+# 测试/覆盖率/编辑器/系统
+coverage/
+.nyc_output/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

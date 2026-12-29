@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "defaultRoute": "direct",
+  "needs": [
+    {
+      "id": "auto",
+      "route": "auto",
+      "label": {
+        "zh": "自动识别（查表）",
+        "en": "Auto-detect by domain"
+      },
+      "description": {
+        "zh": "只按目标域名查表；未命中任何国际规则时保持本地直连。",
+        "en": "Looks up only the target domain; anything not matched by a VPN row stays direct."
+      },
+      "example": "https://api.github.com/zen",
+      "domains": []
+    },
+    {
+      "id": "local",
+      "route": "direct",
+      "label": {
+        "zh": "本地 / 内网",
+        "en": "Local / LAN"
+      },
+      "description": {
+        "zh": "回环、局域网、内网域名和私有地址始终本地直连，绝不送入 VPN。",
+        "en": "Loopback, LAN, private domains, and private addresses always stay local and never enter the VPN."
+      },
+      "example": "http://192.168.1.1/",
+      "domains": [
+        ".local",
+        ".lan",
+        ".internal",
+        ".home.arpa"
+      ]
+    },
+    {
+      "id": "domestic",
+      "route": "direct",
+      "label": {
+        "zh": "国内网站",
+        "en": "Domestic sites"
+      },
+      "description": {
+        "zh": "国内站点和 .cn 域名始终走本地网络，不启动 VPN。",
+        "en": "Domestic sites and .cn domains always use the local network without starting the VPN."
+      },
+      "example": "https://www.baidu.com/",
+      "domains": [
+        ".cn",
+        "baidu.com",
+        "qq.com",
+        "weixin.qq.com",
+        "taobao.com",
+        "tmall.com",
+        "jd.com",
+        "alipay.com",
+        "aliyun.com",
+        "tencent.com",
+        "bilibili.com",
+        "zhihu.com",
+        "douyin.com",
+        "bytedance.com",
+        "deepseek.com",
+        "weibo.com",
+        "sina.com",
+        "163.com",
+        "126.com",
+        "meituan.com",
+        "dianping.com",
+        "ctrip.com",
+        "pinduoduo.com",
+        "xiaomi.com",
+        "huawei.com",
+        "sohu.com",
+        "ifeng.com"
+      ]
+    },
+    {
+      "id": "github",
+      "route": "vpn",
+      "label": {
+        "zh": "GitHub / 开源代码",
+        "en": "GitHub / open source"
+      },
+      "description": {
+        "zh": "GitHub 主站、API、原始文件、GitHub Pages 和容器镜像源。",
+        "en": "GitHub, its API, raw files, Pages, and the container registry."
+      },
+      "example": "https://api.github.com/zen",
+      "domains": [
+        "github.com",
+        "githubusercontent.com",
+        "githubassets.com",
+        "github.io",
+        "github.dev",
+        "ghcr.io"
+      ]
+    },
+    {
+      "id": "global-dev",
+      "route": "vpn",
+      "label": {
+        "zh": "海外软件源 / 开发者站点",
+        "en": "Overseas package and developer sites"
+      },
+      "description": {
+        "zh": "npm、PyPI、Cargo、Go、Docker、Maven 等海外软件源与开发者文档。",
+        "en": "Overseas package registries and developer sites such as npm, PyPI, Cargo, Go, Docker, and Maven."
+      },
+      "example": "https://pypi.org/simple/",
+      "domains": [
+        "npmjs.org",
+        "npmjs.com",
+        "pypi.org",
+        "pythonhosted.org",
+        "crates.io",
+        "rubygems.org",
+        "go.dev",
+        "golang.org",
+        "proxy.golang.org",
+        "docker.com",
+        "docker.io",
+        "maven.org",
+        "gradle.org",
+        "jetbrains.com",
+        "code.visualstudio.com",
+        "marketplace.visualstudio.com",
+        "developer.apple.com",
+        "developer.android.com",
+        "stackoverflow.com",
+        "superuser.com",
+        "serverfault.com"
+      ]
+    },
+    {
+      "id": "global-ai",
+      "route": "vpn",
+      "label": {
+        "zh": "海外 AI 服务",
+        "en": "Overseas AI services"
+      },
+      "description": {
+        "zh": "OpenAI、Anthropic、Google AI、xAI、Hugging Face、Perplexity 等。",
+        "en": "OpenAI, Anthropic, Google AI, xAI, Hugging Face, Perplexity, and related services."
+      },
+      "example": "https://openai.com/",
+      "domains": [
+        "openai.com",
+        "chatgpt.com",
+        "oaistatic.com",
+        "oaiusercontent.com",
+        "anthropic.com",
+        "claude.ai",
+        "claude.com",
+        "gemini.google.com",
+        "generativelanguage.googleapis.com",
+        "aistudio.google.com",
+        "makersuite.google.com",
+        "deepmind.google",
+        "deepmind.com",
+        "x.ai",
+        "grok.com",
+        "huggingface.co",
+        "hf.co",
+        "perplexity.ai",
+        "copilot.microsoft.com"
+      ]
+    },
+    {
+      "id": "global-research",
+      "route": "vpn",
+      "label": {
+        "zh": "海外资讯 / 学术研究",
+        "en": "Overseas news and research"
+      },
+      "description": {
+        "zh": "国际媒体、学术论文库、出版社和海外科技媒体。",
+        "en": "International media, academic paper databases, publishers, and overseas tech press."
+      },
+      "example": "https://arxiv.org/",
+      "domains": [
+        "arxiv.org",
+        "nature.com",
+        "science.org",
+        "ieee.org",
+        "acm.org",
+        "sciencedirect.com",
+        "springer.com",
+        "wiley.com",
+        "cell.com",
+        "thelancet.com",
+        "researchgate.net",
+        "scholar.google.com",
+        "semanticscholar.org",
+        "reuters.com",
+        "bloomberg.com",
+        "ft.com",
+        "wsj.com",
+        "nytimes.com",
+        "economist.com",
+        "techcrunch.com",
+        "theverge.com",
+        "wired.com",
+        "bbc.com",
+        "bbc.co.uk",
+        "cnn.com"
+      ]
+    },
+    {
+      "id": "global-media",
+      "route": "vpn",
+      "label": {
+        "zh": "海外社媒 / 视频",
+        "en": "Overseas social and video"
+      },
+      "description": {
+        "zh": "YouTube、X、Instagram、Facebook、Reddit、TikTok、LinkedIn、Discord 等。",
+        "en": "YouTube, X, Instagram, Facebook, Reddit, TikTok, LinkedIn, Discord, and related services."
+      },
+      "example": "https://www.youtube.com/",
+      "domains": [
+        "youtube.com",
+        "youtu.be",
+        "googlevideo.com",
+        "ytimg.com",
+        "ggpht.com",
+        "x.com",
+        "twitter.com",
+        "twimg.com",
+        "instagram.com",
+        "cdninstagram.com",
+        "facebook.com",
+        "fbcdn.net",
+        "reddit.com",
+        "redd.it",
+        "tiktok.com",
+        "tiktokcdn.com",
+        "linkedin.com",
+        "licdn.com",
+        "discord.com",
+        "discordapp.com",
+        "discordapp.net",
+        "telegram.org",
+        "t.me",
+        "vimeo.com",
+        "twitch.tv",
+        "spotify.com",
+        "scdn.co"
+      ]
+    },
+    {
+      "id": "global-web",
+      "route": "vpn",
+      "label": {
+        "zh": "海外通用网站 / 搜索",
+        "en": "General overseas web and search"
+      },
+      "description": {
+        "zh": "Google、Wikipedia、DuckDuckGo、Archive、Medium 等通用海外站点。",
+        "en": "Google, Wikipedia, DuckDuckGo, Archive, Medium, and other general overseas sites."
+      },
+      "example": "https://www.google.com/",
+      "domains": [
+        "google.com",
+        "gstatic.com",
+        "googleusercontent.com",
+        "wikipedia.org",
+        "wikimedia.org",
+        "duckduckgo.com",
+        "archive.org",
+        "medium.com",
+        "substack.com",
+        "quora.com"
+      ]
+    },
+    {
+      "id": "ip-check",
+      "route": "vpn",
+      "label": {
+        "zh": "国际出口自检（IP）",
+        "en": "International egress check"
+      },
+      "description": {
+        "zh": "通过国际通道拉取出口 IP，用于确认是否真的离开本地出口；完成后自动断开。",
+        "en": "Fetches the egress IP through the international lease to confirm exit and releases it afterwards."
+      },
+      "example": "https://checkip.amazonaws.com/",
+      "domains": [
+        "checkip.amazonaws.com",
+        "ifconfig.me",
+        "icanhazip.com",
+        "ident.me",
+        "ipecho.net",
+        "myexternalip.com"
+      ]
+    },
+    {
+      "id": "custom",
+      "route": "vpn",
+      "label": {
+        "zh": "自定义 VPN 规则（示例）",
+        "en": "Custom VPN rule (example)"
+      },
+      "description": {
+        "zh": "留给你自己的海外域名：把 domains 换成需要走 VPN 的域名；custom.example 是保留示例域名，不指向真实服务。",
+        "en": "Reserved for your own overseas domains: replace domains with the hosts that should use the VPN. custom.example is a reserved placeholder and resolves to no real service."
+      },
+      "example": "https://custom.example/",
+      "domains": [
+        "custom.example"
+      ]
+    }
+  ]
+}

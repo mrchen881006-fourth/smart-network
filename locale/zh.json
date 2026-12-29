@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "智能网络",
+    "description": "提供查表式智能网络表单和 smart_network 工具。VPN 无关：按用户配置的 provider（command 命令 / HTTP API / module 模块）临时租用国际通道。本地、内网、国内及未命中规则的流量保持直连；只有命中规则的海外请求才临时租用当前 VPN，并在完成后自动断开本插件建立的连接；外部已连接的 VPN 不接管。全程不修改系统网络设置。",
+    "detail": "docs/DETAIL.md"
+  }
+}
